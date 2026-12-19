@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  
+  <script data-cfasync="false" src="https://abscloud.org/1/1531b336ac65292847dc4e91e42a464d"></script>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>লাইভ ভিডিও স্ট্রিমিং - এখনই দেখুন</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ============================================================
+       ==== অ্যাড স্লট (ব্যানার কনটেইনার) ====
+       এখানে কোনো ইমেজ/টেক্সট রাখবেন না — শুধু Adsterra কোড বসবে
+       ============================================================ */
+    .ad-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 10px auto;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .ad-slot iframe,
+    .ad-slot img,
+    .ad-slot ins {
+      max-width: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ==== টপ ব্যানার 728x90 ==== */
+    .top-banner {
+      max-width: 728px;
+      min-height: 90px;
+    }
+
+    /* ==== বটম ব্যানার 468x60 ==== */
+    .bottom-banner {
+      max-width: 468px;
+      min-height: 60px;
+      margin: 30px auto 20px;
+    }
+
+    /* ==== হেডার ==== */
+    .header {
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff416c, #ff4b2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      color: #bbb;
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    /* ==== লাইভ ব্যাজ ==== */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #ff0000;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      animation: pulse 1.5s infinite;
+    }
+
+    .live-badge span {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* ==== ভিডিও গ্রিড ==== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 25px 0;
+    }
+
+    .video-card {
+      background: #1c1c1c;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #2a2a2a;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+      border-color: #ff4b2b;
+    }
+
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background-color: #2a2a2a;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-thumb::after {
+      content: "▶";
+      position: absolute;
+      font-size: 40px;
+      color: rgba(255,255,255,0.85);
+      background: rgba(0,0,0,0.55);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .video-info {
+      padding: 12px 14px 16px;
+    }
+
+    .video-info h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #eee;
+    }
+
+    .video-info p {
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .video-info .tag {
+      display: inline-block;
+      background: #ff4b2b;
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* ==== CTA ==== */
+    .cta-section {
+      text-align: center;
+      margin: 30px 0 20px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff416c, #ff4b2b);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+      cursor: pointer;
+      border: none;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 75, 43, 0.6);
+    }
+
+    .cta-btn.small {
+      padding: 10px 28px;
+      font-size: 0.95rem;
+    }
+
+    /* ==== ফুটার ==== */
+    .footer {
+      text-align: center;
+      padding: 20px 0 30px;
+      font-size: 0.8rem;
+      color: #666;
+      border-top: 1px solid #222;
+      margin-top: 20px;
+    }
+
+    .footer a {
+      color: #ff4b2b;
+      text-decoration: none;
+    }
+
+    /* ==== রেসপন্সিভ ==== */
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .video-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .video-info h3 { font-size: 0.85rem; }
+      .cta-btn { padding: 12px 28px; font-size: 1rem; }
+      .top-banner { min-height: 50px; }
+    }
+
+    @media (max-width: 400px) {
+      .video-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- প্রথম অ্যাড স্লট — টপ ব্যানার 728x90 -->
+  <div class="container">
+    <div class="ad-slot top-banner">
+      <script>
+        atOptions = {
+          'key' : '28b8c93f81c7d08720ded30097c49f00',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script src="https://bauval.org/22/28b8c93f81c7d08720ded30097c49f00"></script>
+    </div>
+  </div>
+
+  <!-- হেডার -->
+  <div class="container header">
+    <div class="live-badge"><span></span> LIVE এখন চলছে</div>
+    <h1>লাইভ ভিডিও স্ট্রিমিং</h1>
+    <p>এখনই যোগ দিন এবং লাইভ উপভোগ করুন</p>
+  </div>
+
+  <!-- ভিডিও গ্রিড -->
+  <div class="container">
+    <div class="video-grid">
+
+      <!-- কার্ড ১ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGXuMoKb3Dp8_cnLKJUgMcU-OZTMPWBzu1v9Y2yuFK-g&s=10');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #১</h3>
+          <p>১,২৩৪ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ২ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://ic-vt-nss.xhcdn.com/a/YTZiYjZkZGUwMjAzMGJlMWRkYTI5NWM1MTcxNzdlZWQ/s(w:1280,h:720),webp/021/024/318/1280x720.10.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #২</h3>
+          <p>৮৯০ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ৩ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://cdne-pics.youjizz.com/5/e/2/5e2b3de2ab9ac3b68620fdb1c61b19ca1606498922-1280-720-935-h264.mp4-9.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৩</h3>
+          <p>২,০৫০ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ৪ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://ic-vt-nss.xhcdn.com/a/ZjVmZjE4OGFhODRhZTQwZDc5YTZlZTZmZGE5Y2IxM2E/s(w:1280,h:720),webp/022/714/287/1280x720.c.jpg.v1667655202');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৪</h3>
+          <p>৫৬৭ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ৫ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://thumb-cdn77.xvideos-cdn.com/1c30f8dd-eac7-4ed3-9ee8-2e91c29ea9e0/0/xv_13_t.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৫</h3>
+          <p>১,৭৮০ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ৬ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://desiporn.one/contents/videos_screenshots/13000/13665/320x180/7.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৬</h3>
+          <p>৩,২০০ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<!-- কার্ড ৭ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://i.postimg.cc/qR7NXHMx/IMG-20261218-201015-814.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৪</h3>
+          <p>২৩৫১ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+<!-- কার্ড ৮ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://i.postimg.cc/7ZWYzsWr/IMG-20261218-200956-190.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৪</h3>
+          <p>৪৮৬৭ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+<!-- কার্ড ৯ -->
+      <div class="video-card" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">
+        <div class="video-thumb" style="background-image: url('https://i.postimg.cc/K8kh6ZJg/IMG-20261218-200930-678.jpg');"></div>
+        <div class="video-info">
+          <h3>লাইভ স্ট্রিম #৪</h3>
+          <p>৫৬৭৩ জন দেখছেন</p>
+          <span class="tag">LIVE</span>
+        </div>
+      </div>
+
+  <!-- CTA -->
+  <div class="container cta-section">
+    <button class="cta-btn" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">এখনই লাইভ দেখুন ➔</button>
+    <br><br>
+    <button class="cta-btn small" onclick="window.location.href='https://auctionr.org/4/e8a72d5aaa4d70f66064ac186d0c2f00'">সব লাইভ স্ট্রিম দেখুন</button>
+  </div>
+
+  <!-- দ্বিতীয় অ্যাড স্লট — বটম ব্যানার 468x60 -->
+  <div class="container">
+    <div class="ad-slot bottom-banner">
+      <script>
+        atOptions = {
+          'key' : '09c56a64eff76bab157f742dcf7b1e25',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script src="https://bauval.org/22/09c56a64eff76bab157f742dcf7b1e25"></script>
+    </div>
+  </div>
+
+  <!-- ফুটার -->
+  <div class="container footer">
+    <p>© ২০২৫ লাইভ ভিডিও স্ট্রিমিং। সর্বস্বত্ব সংরক্ষিত।</p>
+    <p><a href="#">প্রাইভেসি পলিসি</a> | <a href="#">শর্তাবলী</a> | <a href="#">যোগাযোগ</a></p>
+    <p style="margin-top:10px; font-size:0.7rem;">শুধুমাত্র লিগ্যাল ও লাইসেন্সপ্রাপ্ত কনটেন্ট ব্যবহার করুন।</p>
+  </div>
+
+  <script data-cfasync="false" src="https://bauval.org/14/1381e63d0d22ec76af028b5f09946f14"></script>
+
+  <!-- Monetag Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(registration) {
+          console.log('ServiceWorker registration successful');
+        }, function(err) {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  </script>
+  
+</body>
+</html>
